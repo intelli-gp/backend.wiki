@@ -139,3 +139,7 @@ Provide clear documentation For each part taken
 
 
 -------------------------------------------------------------------------------
+
+## For each endpoint there is a request and response DTO 
+
+
