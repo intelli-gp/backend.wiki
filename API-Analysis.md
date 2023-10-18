@@ -13,6 +13,7 @@ The API will be depending on many objects that will be used together to construc
 Postponed:
 - Messages (chat group and talk to ai)
 - AI service output
+- Study Planner (for UI )
 
 Now let's take them one by one.
 ___
