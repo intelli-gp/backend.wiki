@@ -10,11 +10,6 @@ The API will be depending on many objects that will be used together to construc
 8. Study planner
 (They will be open for addition or removal of those objects for the sake of optimization: the must ones for now are API related ones)
 
-Postponed:
-- Messages (chat group and talk to ai)
-- AI service output
-- Study Planner (for UI )
-
 Now let's take them one by one.
 ___
 ## Users
@@ -30,7 +25,7 @@ Our target for our platform is mainly students.
 - Update user data (input: anything except ID, username) (output: OK status or rejected).
 - Delete a user (output: OK or rejected).
 
-**User Resources:**
+**Resources:**
 - ID: string
 - Full name: string.
 - Username: string.
@@ -61,9 +56,10 @@ The system will have some subscription system which will require user to add pay
 We will be using Visa cards.
 
 **Routes:**
-1. Add payment (input: payment data) (output: Ok or rejected)
-2. Delete Payment (input: payment data) (output: Ok or rejected)
-3. Make a payment (input: payment data) (output: Ok or rejected)
+1. Get Payments (output: array of payment objects)
+2. Add payment (input: payment data) (output: Payment object)
+3. Delete Payment (input: payment data) (output: OK or rejected)
+4. Make a payment (input: payment data) (output: OK or rejected)
 
 **Resources:**
 - Cards: array of payment objects.
@@ -76,7 +72,7 @@ ___
 Tags are the things that defines each user, chat group, articles and courses categories or interests (classification tags)
 They are used to making people find things that match their interests easily and put everyone in his right place.
 
-There will be neither routes nor reources for tags because each entity will have its own routes for manipulating tags like addition, removal of them.
+There will be neither routes nor resources for tags because each entity will have its own routes for manipulating tags like addition, removal of them.
 Their names will be different: 
 - For users, they will be named interests.
 - For chat groups, articles and courses they will be categories.
@@ -93,7 +89,7 @@ Chat groups will be made in order to make people with same interests talk to eac
 - Delete a group (input: ID) (output: OK or rejected).
 - Update group data (input: title, description, categories, image) (output: Group object).
 
-**User Resources:**
+**Resources:**
 - ID: string.
 - Title: string.
 - Description: What is the group is made for.
@@ -140,7 +136,7 @@ Our system will be having articles for users to suggest them to users based on t
 - Update an article (input: title, content) (output: OK status or rejected).
 - Delete an article (input: ID) (output: OK or rejected).
 
-**User Resources:**
+**Resources:**
 - ID: string.
 - Title: string.
 - Content: object.
@@ -158,7 +154,7 @@ same as articles but with courses, they will be links and description for them o
 - Create new course (input: title, content, link) (output: title, content, link).
 - Delete a course (input: ID) (output: OK or rejected).
 
-**User Resources:**
+**Resources:**
 - ID: string.
 - Title: string.
 - Content: string.
@@ -196,12 +192,33 @@ Those will be provided in each student profile as certificates or something like
 	- If not, then we should but the date of the badge.
 
 ___
+
+## Study Planner
+The study planner will be used to make some help for each student to give something like timetable for the whole week.
+
+**Routes**
+1. Get study plan: returns the whole study plan for the week (output: array of arrays).
+2. Add slot: adds a slot in the timetable with some name for it (input: slot time and a name for it) (output: OK or rejected).
+3. Delete Slot: removes a slot from the timetable (input: slot time).
+4. Edit slot: Edit slot time or name (input: slot time, name) (output: OK or rejected).
+
+**Resources**
+- ID: string.
+- Slot time: Time.
+- Name: string.
+
+**Notes:**
+- When user adds a slot, it may be accepted or rejected:
+	- accepted: when the slot is empty and the user adds some new slot on this time.
+	- Rejected: if the user is trying to add some slot in a non-empty slot.
+___
+
 ## Some Basic Objects.
 
 #### User
 1. Returned user object when any other user searches for him will have: full name, username, age, level, points, badges, interests, groups and articles.
 2. The same will be returned when the user creates an account, but with phone number included.
-3. When user add a payment method, we will return: card name and card number.
+3. Payment Object will be the card name and number
 
 #### Chat Group 
 1. Chat group objects that will be returned when searching will include: group title, group image, categories and number of members.
@@ -216,4 +233,10 @@ ___
 
 #### Courses
 1. Courses search will return: title, description, number of people who took it, number of reviews and stars.
-2. When User goes into a specific course: he will see the same with addition to: course link, reviews content.
+2. When User goes into a specific course: he will see the same with addition to: course link, reviews content
+
+
+#### Study plan
+1. When the user requests to see the study plan, then the requested object will be array of arrays of objects.
+	- Each element of the array will contain a day of the week
+	- Each object inside the inside array will contain a slot time.
